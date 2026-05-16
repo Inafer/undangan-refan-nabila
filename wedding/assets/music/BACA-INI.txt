@@ -1,0 +1,13 @@
+Letakkan file musik di folder ini.
+
+Nama file yang harus digunakan: background.mp3
+
+Format yang didukung: .mp3 (disarankan)
+
+Musik akan diputar otomatis (dengan loop) saat tamu
+menekan tombol "Buka Undangan" di halaman cover.
+
+Tips memilih musik:
+- Pilih instrumental yang lembut & romantis
+- Durasi minimal 3 menit (sudah ada fitur loop)
+- Ukuran file sebaiknya di bawah 5MB untuk loading cepat

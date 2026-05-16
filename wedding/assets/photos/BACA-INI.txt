@@ -1,0 +1,15 @@
+Letakkan foto-foto di folder ini.
+
+Nama file yang bisa langsung digunakan:
+- refan.jpg      → foto profil mempelai pria
+- nabila.jpg     → foto profil mempelai wanita
+- foto1.jpg      → galeri slot 1
+- foto2.jpg      → galeri slot 2
+- foto3.jpg      → galeri slot 3
+- foto4.jpg      → galeri slot 4
+- foto5.jpg      → galeri slot 5
+- foto6.jpg      → galeri slot 6
+- foto7.jpg      → galeri slot 7
+
+Setelah menambahkan foto, buka js/main.js
+dan masukkan nama file ke dalam array photoFiles[].

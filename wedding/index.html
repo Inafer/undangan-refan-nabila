@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Refan & Nabila — 14 Oktober 2029</title>
+
+  <!-- FONTS -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Montserrat:wght@200;300;400;500&display=swap" rel="stylesheet">
+
+  <!-- STYLESHEET -->
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- CUSTOM CURSOR -->
+  <div class="cursor"></div>
+  <div class="cursor-ring"></div>
+
+  <!-- ══════════════════════════════════════
+       COVER PAGE
+  ══════════════════════════════════════ -->
+  <div id="cover">
+    <div class="particles" id="particles"></div>
+    <div class="cover-inner">
+      <div class="cover-eyebrow">Dengan Penuh Kebahagiaan</div>
+      <div class="cover-ornament"></div>
+      <div class="cover-title">Halo Gaes</div>
+      <div class="cover-ornament"></div>
+      <div class="cover-tagline">gatau mau ditulis apa disini</div>
+      <div class="cover-subtitle">Bismillah · 2029</div>
+      <button class="open-btn" onclick="openInvitation(this)">
+        <span>Buka Undangan</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════════════
+       MUSIC BUTTON
+  ══════════════════════════════════════ -->
+  <button id="musicBtn" onclick="toggleMusic()" title="Musik Latar">
+    <!-- Play icon -->
+    <svg id="iconPlay" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+      <path d="M8 5v14l11-7z"/>
+    </svg>
+    <!-- Pause icon (hidden by default) -->
+    <svg id="iconPause" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" style="display:none">
+      <path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/>
+    </svg>
+  </button>
+
+  <!-- ══════════════════════════════════════
+       LIGHTBOX
+  ══════════════════════════════════════ -->
+  <div id="lightbox">
+    <button id="lightboxClose">&times;</button>
+    <img id="lightboxImg" src="" alt="Foto galeri">
+  </div>
+
+  <!-- ══════════════════════════════════════
+       SECTION 1 — PEMBUKA
+  ══════════════════════════════════════ -->
+  <section id="home">
+    <div class="home-eyebrow reveal">Undangan Pernikahan</div>
+    <div class="long-line reveal d1"></div>
+    <div class="home-names reveal d2">Refan</div>
+    <div class="home-and reveal d3">&amp;</div>
+    <div class="home-names reveal d2">Nabila</div>
+    <div class="long-line reveal d3"></div>
+    <div class="home-date reveal d4">Minggu · 14 Oktober 2029 · Bandung</div>
+    <div class="home-verse reveal d5">
+      "Disini harusnya ada kata kata juga."
+    </div>
+    <div class="scroll-hint">Gulir</div>
+  </section>
+
+  <!-- ══════════════════════════════════════
+       SECTION 2 — PROFIL PASANGAN
+  ══════════════════════════════════════ -->
+  <section id="profil">
+    <div class="sec-label reveal">Pengantin</div>
+    <div class="sec-title reveal d1">Profil Pasangan</div>
+    <div class="sec-divider reveal d2"></div>
+
+    <div class="couple-wrap">
+
+      <!-- MEMPELAI PRIA -->
+      <div class="profile-card reveal">
+        <div class="profile-frame">
+          <!--
+            Untuk menambahkan foto:
+            Ganti komentar di bawah dengan:
+            <img src="assets/photos/refan.jpg" alt="Refan Irzi">
+            dan hapus div .profile-initial
+          -->
+          <div class="profile-initial">R</div>
+        </div>
+        <div class="profile-name">Refan Irzi</div>
+        <div class="profile-info">
+          Putra dari<br>
+          Ayah<br>
+          &amp; Ibu ibu<br><br>
+          <span style="color:var(--lightgray)">Bandung, Jawa Barat</span>
+        </div>
+      </div>
+
+      <div class="couple-amp reveal d2">&</div>
+
+      <!-- MEMPELAI WANITA -->
+      <div class="profile-card reveal d1">
+        <div class="profile-frame">
+          <!--
+            Untuk menambahkan foto:
+            Ganti komentar di bawah dengan:
+            <img src="assets/photos/nabila.jpg" alt="Nabila Damaiyanti">
+            dan hapus div .profile-initial
+          -->
+          <div class="profile-initial">N</div>
+        </div>
+        <div class="profile-name">Nabila Damaiyanti</div>
+        <div class="profile-info">
+          Putri dari<br>
+          Bapak<br>
+          &amp; Mamah mamah<br><br>
+          <span style="color:var(--lightgray)">Bandung, Jowo Borot</span>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════
+       SECTION 3 — TANGGAL & COUNTDOWN
+  ══════════════════════════════════════ -->
+  <section id="tanggal">
+    <div class="sec-label reveal">Waktu Pelaksanaan</div>
+    <div class="sec-title reveal d1">Tanggal Pernikahan</div>
+    <div class="sec-divider reveal d2"></div>
+
+    <div class="big-date reveal d3">Minggu, 14 Oktober 2029</div>
+
+    <div class="countdown reveal d4">
+      <div class="cd-block">
+        <span class="cd-num" id="cd-days">00</span>
+        <div class="cd-label">Hari</div>
+      </div>
+      <div class="cd-sep">·</div>
+      <div class="cd-block">
+        <span class="cd-num" id="cd-hours">00</span>
+        <div class="cd-label">Jam</div>
+      </div>
+      <div class="cd-sep">·</div>
+      <div class="cd-block">
+        <span class="cd-num" id="cd-mins">00</span>
+        <div class="cd-label">Menit</div>
+      </div>
+      <div class="cd-sep">·</div>
+      <div class="cd-block">
+        <span class="cd-num" id="cd-secs">00</span>
+        <div class="cd-label">Detik</div>
+      </div>
+    </div>
+
+    <div class="schedule-row reveal d5">
+      <span>Akad Nikah</span> · 08.00 WIB &nbsp;|&nbsp;
+      <span>Resepsi</span> · 11.00 WIB
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════
+       SECTION 4 — LOKASI
+  ══════════════════════════════════════ -->
+  <section id="lokasi">
+    <div class="sec-label reveal">Tempat Acara</div>
+    <div class="sec-title reveal d1">Lokasi Pernikahan</div>
+    <div class="sec-divider reveal d2"></div>
+
+    <div class="location-box reveal d3">
+      <div class="location-tag">Akad Nikah &amp; Resepsi</div>
+      <div class="location-venue">The Hive Bumi Pancasona</div>
+      <div class="location-address">
+        Jl. Gelap Nyawang Kav. 3<br>
+        Kota Baru Parahyangan, Padalarang<br>
+        Kabupaten Bandung Barat, Jawa Barat 40553
+      </div>
+      <div class="location-time">Minggu · 14 Oktober 2029 · 08.00–15.00 WIB</div>
+      <a href="https://maps.app.goo.gl/Vfk3eyDLskuMVKgX8" target="_blank" class="map-btn">
+        Lihat di Maps
+      </a>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════
+       SECTION 5 — GALERI FOTO
+  ══════════════════════════════════════ -->
+  <section id="galeri">
+    <div class="sec-label reveal">Kenangan Kami</div>
+    <div class="sec-title reveal d1">Galeri Foto</div>
+    <div class="sec-divider reveal d2"></div>
+
+    <!--
+      CARA MENAMBAH FOTO:
+      1. Salin file foto ke folder:  assets/photos/
+      2. Buka file  js/main.js
+      3. Tambahkan nama file di array  photoFiles[]
+         Contoh: var photoFiles = ['foto1.jpg','foto2.jpg', ...]
+      
+      File foto yang didukung: .jpg  .jpeg  .png  .webp
+    -->
+    <div class="gallery-grid reveal d3">
+      <div class="gallery-item">
+        <div class="gallery-placeholder">✦<span>Foto 1</span></div>
+        <div class="gallery-overlay"><span class="gallery-overlay-icon">⤢</span></div>
+      </div>
+      <div class="gallery-item">
+        <div class="gallery-placeholder">✦<span>Foto 2</span></div>
+        <div class="gallery-overlay"><span class="gallery-overlay-icon">⤢</span></div>
+      </div>
+      <div class="gallery-item">
+        <div class="gallery-placeholder">✦<span>Foto 3</span></div>
+        <div class="gallery-overlay"><span class="gallery-overlay-icon">⤢</span></div>
+      </div>
+      <div class="gallery-item">
+        <div class="gallery-placeholder">✦<span>Foto 4</span></div>
+        <div class="gallery-overlay"><span class="gallery-overlay-icon">⤢</span></div>
+      </div>
+      <div class="gallery-item">
+        <div class="gallery-placeholder">✦<span>Foto 5</span></div>
+        <div class="gallery-overlay"><span class="gallery-overlay-icon">⤢</span></div>
+      </div>
+      <div class="gallery-item">
+        <div class="gallery-placeholder">✦<span>Foto 6</span></div>
+        <div class="gallery-overlay"><span class="gallery-overlay-icon">⤢</span></div>
+      </div>
+      <div class="gallery-item">
+        <div class="gallery-placeholder">✦<span>Foto 7</span></div>
+        <div class="gallery-overlay"><span class="gallery-overlay-icon">⤢</span></div>
+      </div>
+    </div>
+
+    <div class="reveal d4" style="font-size:.6rem;letter-spacing:.2rem;color:var(--gray);margin-top:1.5rem;font-style:italic;text-align:center">
+      Cakep banget yak Nabilanyaaaa
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════
+       SECTION 6 — KONFIRMASI KEHADIRAN (RSVP)
+  ══════════════════════════════════════ -->
+  <section id="rsvp">
+    <div class="sec-label reveal">Konfirmasi Kehadiran</div>
+    <div class="sec-title reveal d1">Apakah Anda Hadir?</div>
+    <div class="sec-divider reveal d2"></div>
+
+    <p class="rsvp-desc reveal d3">
+      Kehadiran Anda adalah kebahagiaan bagi kami.<br>
+      Mohon konfirmasikan kehadiran Anda sebelum
+      <strong>1 Oktober 2029</strong>.
+    </p>
+
+    <div class="rsvp-form reveal d4" id="rsvpForm">
+
+      <div class="form-group">
+        <label class="form-label" for="namaInput">Nama Lengkap</label>
+        <input class="form-input" type="text" id="namaInput" placeholder="Masukkan nama Anda">
+      </div>
+
+      <div class="form-group">
+        <label class="form-label" for="hpInput">Nomor HP / WhatsApp</label>
+        <input class="form-input" type="tel" id="hpInput" placeholder="+62 899 xxxx xxxx">
+      </div>
+
+      <div class="form-group">
+        <label class="form-label" for="hadirSelect">Konfirmasi Kehadiran</label>
+        <select class="form-select" id="hadirSelect">
+          <option value="">— Pilih —</option>
+          <option value="hadir">✓ Insya Allah Hadir</option>
+          <option value="tidak">✗ Tidak Dapat Hadir</option>
+          <option value="mungkin">? Belum Dapat Dipastikan</option>
+        </select>
+      </div>
+
+      <div class="form-group" id="tambahanGroup" style="display:none">
+        <label class="form-label" for="tambahanInput">Jumlah Tamu</label>
+        <input class="form-input" type="number" id="tambahanInput"
+               placeholder="Termasuk diri sendiri" min="1" max="20">
+      </div>
+
+      <div class="form-group">
+        <label class="form-label" for="doaInput">Ucapan &amp; Doa</label>
+        <textarea class="form-textarea" id="doaInput"
+                  placeholder="Tuliskan ucapan untuk pengantin..."></textarea>
+      </div>
+
+      <!-- TOMBOL KIRIM -->
+      <div class="send-options">
+        <button class="send-btn wa" onclick="sendWhatsApp()">
+          <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+            <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+          </svg>
+          <span>WhatsApp</span>
+        </button>
+
+        <button class="send-btn mail" onclick="sendEmail()">
+          <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+            <path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/>
+          </svg>
+          <span>Email</span>
+        </button>
+      </div>
+
+    </div>
+
+    <!-- SUCCESS MESSAGE -->
+    <div class="success-msg" id="successMsg">
+      <div style="font-size:2.2rem;margin-bottom:1rem">✦</div>
+      <div id="successText">Terima kasih atas konfirmasi Anda!</div>
+      <div class="success-sub">Kami menantikan kehadiran Anda</div>
+    </div>
+
+  </section>
+
+  <!-- ══════════════════════════════════════
+       FOOTER
+  ══════════════════════════════════════ -->
+  <footer>
+    <div class="footer-names">Refan &amp; Nabila</div>
+    <div class="footer-divider"></div>
+    <div class="footer-date">14 · 10 · 2029 · Bandung</div>
+    <div class="footer-love">Dengan Cinta yang Tulus eakkk</div>
+  </footer>
+
+  <!-- JAVASCRIPT -->
+  <script src="js/main.js"></script>
+
+</body>
+</html>
